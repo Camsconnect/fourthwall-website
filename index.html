@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Fourthwall Trading LTD supplies Deyvon personal care, protection and hygiene products from the UK to appointed distributors across the UK and Africa.">
+<title>Fourthwall Trading</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: editorial Swiss grid. Square edges, 1px rules, index numbers in mono, BSC slate + gold kept, heavy uppercase display type */
+:root{
+  --slate:#2C4446;
+  --deep:#1F3234;
+  --gold:#F0B24A;
+  --ochre:#CF9741;
+  --paper:#FFFFFF;
+  --bone:#F3F5F4;
+  --ink:#1F3234;
+  --muted:#5B6E70;
+  --rule:rgba(31,50,52,.16);
+  --rule-on:rgba(232,238,237,.22);
+  --on:#E8EEED;
+  --display:"Outfit","Arial Black","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;font-weight:400}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:900;line-height:.92;letter-spacing:-.02em;text-wrap:balance;margin:0;text-transform:uppercase}
+
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(64px,9vw,120px)}
+.dark{background:var(--slate);color:var(--on)}
+.bone{background:var(--bone)}
+.idx{font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.dark .idx{color:var(--gold)}
+
+/* Section head: BSC gold bar + index line */
+.shead{display:grid;grid-template-columns:200px 1fr;gap:24px;border-top:1px solid var(--rule);padding-top:18px;margin-bottom:clamp(36px,5vw,64px)}
+.dark .shead{border-color:var(--rule-on)}
+.shead>*{min-width:0}
+.shead h2{font-size:clamp(2.6rem,7vw,5.6rem);display:flex;gap:20px;align-items:stretch}
+.shead h2::before{content:"";flex:0 0 clamp(14px,2vw,22px);background:linear-gradient(var(--ochre) 0 62%,#E8C27B 62% 100%);margin-block:.04em}
+.shead h2 .g{color:var(--gold)}
+.dark .shead h2{color:#fff}
+@media (max-width:760px){.shead{grid-template-columns:1fr;gap:14px}}
+
+/* Buttons and links */
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;font-family:var(--body);font-weight:600;font-size:.92rem;text-decoration:none;padding:16px 20px;border:1px solid var(--deep);min-width:220px;transition:background .2s,color .2s}
+.btn .ar{transition:transform .2s}
+.btn:hover .ar{transform:translateX(5px)}
+.btn.solid{background:var(--deep);color:#fff}
+.btn.solid:hover{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.btn.line{color:var(--deep)}
+.btn.line:hover{background:var(--deep);color:#fff}
+.ul{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px;transition:background-size .25s}
+.ul:hover{background-size:0 1px;background-position:100% 100%}
+
+/* Header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;align-items:stretch;justify-content:space-between;gap:24px;min-height:64px}
+.brand{display:flex;align-items:center;text-decoration:none;font-family:var(--display);font-weight:900;font-size:1.25rem;letter-spacing:-.01em;color:var(--deep)}
+.brand span{color:var(--ochre)}
+nav.menu{display:flex;align-items:center;gap:26px;margin-left:auto}
+nav.menu a{font-size:.86rem;font-weight:500;text-decoration:none;color:var(--deep);position:relative;padding-block:6px}
+nav.menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--deep);transform:scaleX(0);transform-origin:right;transition:transform .25s}
+nav.menu a:hover::after{transform:scaleX(1);transform-origin:left}
+.login{display:flex;align-items:center;gap:10px;background:var(--deep);color:#fff;text-decoration:none;font-size:.84rem;font-weight:600;padding:0 20px;margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));transition:background .2s,color .2s;white-space:nowrap}
+.login:hover{background:var(--gold);color:var(--deep)}
+.login .soon{font-family:var(--mono);font-size:.7rem;font-weight:400;color:var(--gold)}
+.login:hover .soon{color:var(--deep)}
+@media (max-width:980px){nav.menu{display:none}}
+@media (max-width:360px){.brand{font-size:.92rem!important}}
+@media (max-width:440px){.brand{font-size:1.05rem}.login{padding:0 14px;font-size:.78rem}.login .lg{display:none}}
+
+/* Hero: centred headline over a curved, auto-scrolling arc of photo cards */
+.hero{border-bottom:1px solid var(--rule);background:radial-gradient(ellipse 70% 60% at 50% 0%,#F6F1E4 0%,var(--paper) 70%);overflow:hidden}
+.hero-head{display:grid;justify-items:center;text-align:center;gap:18px;padding:clamp(36px,4.6vw,64px) 0 clamp(20px,2.6vw,32px)}
+.hero h1{font-size:clamp(3rem,7vw,6.4rem);color:var(--deep);letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .lead{font-size:clamp(1.02rem,1.5vw,1.18rem);font-weight:300;max-width:60ch;color:var(--muted)}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin-top:6px}
+.ctas .btn+.btn{border-left:0}
+@media (max-width:560px){.ctas{flex-direction:column;align-items:stretch;width:100%}.ctas .btn+.btn{border-left:1px solid var(--deep);border-top:0}}
+.arc{position:relative;perspective:1400px;overflow:hidden;padding-block:clamp(20px,3vw,40px) clamp(28px,4vw,52px);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.arc.drag{cursor:grabbing}
+.arc-track{display:flex;gap:clamp(10px,1.2vw,18px);width:max-content;transform-style:preserve-3d;will-change:transform}
+.card{--w:clamp(190px,15.5vw,250px);position:relative;flex:0 0 var(--w);height:calc(var(--w) * 1.22);margin:0;border-radius:18px;overflow:hidden;background:var(--bone);transform-origin:center center;will-change:transform;box-shadow:0 24px 40px -28px rgba(31,50,52,.55)}
+.card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.card::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(20,32,34,.86))}
+.card figcaption{position:absolute;left:18px;right:14px;bottom:16px;z-index:1;display:grid;gap:4px;color:#fff}
+.card figcaption span{font-family:var(--body);font-weight:700;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:#FFD23F;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.card figcaption b{font-family:var(--display);font-weight:800;font-size:1.12rem;line-height:1.1}
+@media (max-width:600px){.card{--w:62vw}}
+.catindex{margin-top:0}
+.bub{animation:rise 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.bub.b2{animation-duration:7.5s;animation-delay:-2s}.bub.b3{animation-duration:5.2s;animation-delay:-3.5s}.bub.b4{animation-duration:8s;animation-delay:-1s}
+@keyframes rise{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,-22px)}}
+.twinkle{animation:twinkle 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.twinkle.t2{animation-delay:-.9s}
+@keyframes twinkle{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.55);opacity:.55}}
+
+/* Category index under hero */
+.catindex{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule)}
+.catindex a{display:grid;gap:4px;padding:22px 20px;text-decoration:none;border-right:1px solid var(--rule);transition:background .2s}
+.catindex a:first-child{padding-left:0}
+.catindex a:last-child{border-right:0}
+.catindex a:hover{background:var(--bone)}
+.catindex b{font-family:var(--display);font-weight:800;font-size:1.05rem;text-transform:uppercase;color:var(--deep)}
+@media (max-width:760px){.catindex{grid-template-columns:1fr 1fr}.catindex a:nth-child(2){border-right:0}.catindex a:nth-child(3){padding-left:0}.catindex a:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+
+/* Marquee */
+.marquee{background:var(--gold);color:var(--deep);overflow:hidden;border-block:1px solid var(--deep)}
+.marquee .track{display:flex;width:max-content;animation:scroll 38s linear infinite}
+.marquee span{font-family:var(--display);font-weight:900;font-size:clamp(1.3rem,2.6vw,2rem);text-transform:uppercase;padding:14px 0;white-space:nowrap}
+.marquee span::after{content:"✦";font-size:.7em;margin:0 28px;vertical-align:.1em}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* Overview */
+.ov{display:grid;grid-template-columns:200px 1fr 1fr;gap:24px}
+.ov>*{min-width:0}
+.ov .ov-copy{display:grid;gap:18px;font-weight:300;font-size:1.05rem;grid-column:2}
+.ov .ov-copy strong{font-weight:600;color:#fff}
+.ov aside{grid-column:3;display:grid;gap:0;align-content:start;border-top:1px solid var(--rule-on)}
+.motto{font-family:var(--display);font-weight:900;font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:.95;text-transform:uppercase;color:#fff;padding:22px 0}
+.motto em{font-style:normal;color:var(--gold)}
+.fact{display:grid;grid-template-columns:90px 1fr;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid var(--rule-on)}
+.fact b{font-family:var(--display);font-weight:900;font-size:2.4rem;line-height:1;color:var(--gold)}
+.fact span{font-size:.9rem}
+@media (max-width:980px){.ov{grid-template-columns:1fr}.ov .ov-copy,.ov aside{grid-column:auto}.ov .lab{display:none}}
+
+.bridge{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:200px 1fr 1.2fr;gap:24px;border-top:1px solid var(--rule-on);padding-top:24px;align-items:center}
+.bridge>*{min-width:0}
+.bridge h3{font-size:clamp(2rem,4vw,3.2rem);color:#fff}
+.bridge h3 span{color:var(--gold);display:block}
+.bridge p{margin-top:16px;font-weight:300;max-width:42ch}
+.bridge .map{position:relative;aspect-ratio:16/8;background:linear-gradient(rgba(31,50,52,.82),rgba(31,50,52,.82)),url(img/bridge-port.jpg) center/cover var(--deep);max-width:100%}
+.bridge svg{position:absolute;inset:0;width:100%;height:100%}
+.route{stroke-dasharray:6 8;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.parcel{offset-path:path("M90 150 Q 300 20 510 150");animation:travel 5s ease-in-out infinite}
+@keyframes travel{0%{offset-distance:0%}45%,55%{offset-distance:100%}100%{offset-distance:0%}}
+@supports not (offset-path:path("M0 0")){.parcel{display:none}}
+@media (max-width:980px){.bridge{grid-template-columns:1fr}.bridge .lab{display:none}}
+
+/* About: BSC slanted panels, squared */
+.panels{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.panel{display:grid;grid-template-columns:minmax(180px,28%) 1fr;background:var(--paper)}
+.panel .lab{background:var(--slate);color:#fff;display:flex;align-items:center;gap:16px;padding:26px 24px;position:relative}
+.panel .lab::after{content:"";position:absolute;top:0;bottom:0;right:-30px;width:46px;background:var(--slate);clip-path:polygon(0 0,100% 0,35% 100%,0 100%);z-index:1}
+.panel .lab .idx{color:var(--gold);position:relative;z-index:2}
+.panel .lab h3{font-size:1.7rem;position:relative;z-index:2}
+.panel .txt{background:var(--ochre);color:#fff;display:flex;align-items:center;padding:24px 28px 24px 64px;font-size:1.02rem}
+.panel .txt ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}
+.panel .txt li::before{content:"— ";opacity:.7}
+@media (max-width:700px){.panel{grid-template-columns:1fr}.panel .lab::after{display:none}.panel .txt{padding:22px 24px}.panel .txt ul{grid-template-columns:1fr}}
+
+.words{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--rule);border-top:0}
+.word{display:grid;justify-items:start;gap:14px;padding:20px 18px 18px;border-right:1px solid var(--rule)}
+.word:last-child{border-right:0}
+.word svg{width:52px;height:52px}
+.word b{font-family:var(--display);font-weight:800;font-size:.98rem;text-transform:uppercase;line-height:1.05;color:var(--deep)}
+@media (max-width:900px){.words{grid-template-columns:repeat(3,1fr)}.word:nth-child(3){border-right:0}.word:nth-child(-n+3){border-bottom:1px solid var(--rule)}}
+@media (max-width:480px){.words{grid-template-columns:repeat(2,1fr)}.word{border-bottom:1px solid var(--rule)}.word:nth-child(3){border-right:1px solid var(--rule)}.word:nth-child(2n){border-right:0}.word:nth-last-child(-n+2){border-bottom:0}}
+.wob{animation:wob 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.beat{animation:beat 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.12)}40%{transform:scale(.96)}}
+.mist-p{animation:mist 2.4s ease-out infinite;transform-box:fill-box;transform-origin:left center}
+.mist-p.m2{animation-delay:-.8s}.mist-p.m3{animation-delay:-1.6s}
+@keyframes mist{0%{transform:translateX(0) scale(.6);opacity:1}100%{transform:translateX(14px) scale(1.2);opacity:.2}}
+.flee{animation:flee 3s ease-in-out infinite;transform-box:fill-box}
+.flee.f2{animation-delay:-1s}
+@keyframes flee{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,-4px) rotate(20deg)}}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:24px 16px;margin-top:clamp(48px,6vw,80px)}
+.gallery figure{margin:0;display:grid;gap:10px;min-width:0}
+.gallery .im{overflow:hidden;background:var(--bone)}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gallery figure:hover img{transform:scale(1.04)}
+.gallery figcaption{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);padding-top:8px}
+.gallery figcaption b{font-weight:500;font-size:.88rem}
+.f1{grid-column:1/8}.f1 .im{aspect-ratio:4/3}
+.f2{grid-column:8/13}.f2 .im{aspect-ratio:4/5}
+.f3{grid-column:1/5}.f4{grid-column:5/9}.f5{grid-column:9/13}
+.f3 .im,.f4 .im,.f5 .im{aspect-ratio:1/1}
+@media (max-width:760px){.f1,.f2{grid-column:1/-1}.f2 .im{aspect-ratio:4/3}.f3,.f4{grid-column:span 6}.f5{grid-column:1/-1}.f5 .im{aspect-ratio:16/9}}
+
+/* Products */
+.prod-intro{display:grid;grid-template-columns:200px 1fr auto;gap:24px;align-items:end;margin-bottom:40px}
+.prod-intro>*{min-width:0}
+.prod-intro .lead{grid-column:2;font-weight:300;font-size:1.05rem;max-width:60ch}
+.deyvon{font-family:var(--display);font-weight:900;font-size:clamp(2.6rem,6vw,4.4rem);color:var(--deep);letter-spacing:.03em;line-height:.9;text-align:right}
+.deyvon small{display:block;font-family:var(--mono);font-weight:400;font-size:.68rem;letter-spacing:0;color:var(--muted);margin-top:8px;text-transform:uppercase}
+@media (max-width:860px){.prod-intro{grid-template-columns:1fr}.prod-intro .lead{grid-column:auto}.deyvon{text-align:left}}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);column-gap:clamp(16px,2.4vw,32px);border-top:1px solid var(--deep)}
+.cat{display:grid;grid-template-rows:auto auto auto auto 1fr;gap:14px;padding:20px 0 24px;min-width:0}
+@supports (grid-template-rows:subgrid){.cat{grid-row:span 5;grid-template-rows:subgrid;row-gap:14px}.cats{row-gap:0}}
+.cat ul{align-self:start}
+.cat .top{display:flex;align-items:center;height:48px}
+.cat .ic{width:48px;height:48px}
+.cat .photo{aspect-ratio:4/5;overflow:hidden;background:var(--bone)}
+.cat .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cat:hover .photo img{transform:scale(1.05)}
+.cat h3{font-size:clamp(1.25rem,1.8vw,1.55rem);line-height:1}
+.cat .desc{font-size:.9rem;color:var(--muted)}
+.cat ul{list-style:none;margin:0;padding:0;font-size:.88rem;border-top:1px solid var(--rule)}
+.cat li{padding:8px 0;border-bottom:1px solid var(--rule)}
+@media (max-width:1000px){.cats{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.cats{grid-template-columns:1fr}.cat{border-bottom:1px solid var(--rule)}.cat .photo{aspect-ratio:16/10}}
+.more{margin-top:28px;font-size:.92rem;color:var(--muted)}
+
+/* How we work */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule-on)}
+.flow .s{padding:24px 28px 8px 0;display:grid;gap:14px;position:relative}
+.flow .s+.s{padding-left:28px;border-left:1px solid var(--rule-on)}
+.flow .s .n{font-family:var(--display);font-weight:900;font-size:clamp(4rem,8vw,6.5rem);line-height:.8;color:var(--gold)}
+.flow .s h3{font-size:1.6rem;color:#fff}
+.flow .s p{font-weight:300;max-width:34ch}
+.flow .s:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:28px;width:28px;height:28px;display:grid;place-items:center;background:var(--slate);color:var(--gold);font-size:1.1rem;z-index:1}
+@media (max-width:820px){.flow{grid-template-columns:1fr}.flow .s+.s{padding-left:0;border-left:0;border-top:1px solid var(--rule-on)}.flow .s{padding-bottom:28px}.flow .s:not(:last-child)::after{content:"↓";right:auto;left:0;top:auto;bottom:-14px}}
+
+/* Shipping */
+.ship{display:grid;grid-template-columns:200px 1fr;gap:24px}
+.ship>*{min-width:0}
+.ship .lead{font-weight:300;font-size:1.05rem;max-width:60ch;margin-bottom:32px;color:var(--muted)}
+.ship-photo{aspect-ratio:21/8;overflow:hidden;margin-bottom:0;max-width:100%}
+.ship-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.terms{border-top:1px solid var(--deep)}
+.term{display:grid;grid-template-columns:minmax(120px,220px) 1fr auto;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--rule)}
+.term>*{min-width:0}
+.term .code{font-family:var(--display);font-weight:900;font-size:clamp(2.6rem,5vw,4rem);line-height:.85;color:var(--deep)}
+.term .code small{display:block;font-family:var(--mono);font-weight:400;font-size:.7rem;color:var(--muted);margin-top:10px;text-transform:uppercase}
+.term h3{font-size:1.15rem;margin-bottom:6px}
+.term p{color:var(--muted);font-size:.95rem;max-width:58ch}
+.term .flag{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;color:var(--deep);background:var(--gold);padding:6px 10px;white-space:nowrap}
+.term.main .code{color:var(--ochre)}
+.truck{animation:drive 7s ease-in-out infinite}
+@keyframes drive{0%,100%{transform:translateX(0)}50%{transform:translateX(26px)}}
+@media (max-width:760px){.ship{grid-template-columns:1fr}.ship .lab{display:none}.term{grid-template-columns:1fr;gap:10px}.term .flag{justify-self:start}}
+
+/* News */
+.news{background:var(--gold);color:var(--deep)}
+.news .wrap{display:grid;grid-template-columns:200px 1fr auto;gap:24px;align-items:center;padding-block:clamp(40px,5vw,64px)}
+.news .wrap>*{min-width:0}
+.news .idx{color:var(--deep)}
+.news h3{font-size:clamp(1.8rem,4vw,3.2rem)}
+.news p{margin-top:12px;font-size:1.02rem;max-width:56ch}
+.news svg{width:110px;height:110px}
+@media (max-width:760px){.news .wrap{grid-template-columns:1fr}.news svg{display:none}}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:200px 1fr 1.25fr;gap:24px}
+.contact-grid>*{min-width:0}
+.details{display:grid;align-content:start;border-top:1px solid var(--rule-on)}
+.details .row{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--rule-on);font-size:.98rem}
+.details .row>*{min-width:0}
+.details .k{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;color:var(--gold);padding-top:3px}
+.details .v{overflow-wrap:anywhere}
+.details .tbc{font-family:var(--mono);font-size:.72rem;color:var(--gold);display:block;margin-top:2px}
+.copy{background:none;border:0;color:var(--gold);font:500 .78rem var(--mono);text-transform:uppercase;padding:0;margin-top:4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+form.enq{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;border-top:1px solid var(--rule-on);padding-top:20px}
+form.enq h3{grid-column:1/-1;font-size:clamp(1.6rem,3vw,2.3rem);color:#fff}
+form.enq .form-intro{grid-column:1/-1;font-weight:300;font-size:.95rem;margin:10px 0 14px;max-width:60ch}
+form.enq label{display:grid;gap:4px;font-family:var(--mono);font-size:.7rem;text-transform:uppercase;color:var(--gold);padding-top:12px}
+form.enq .full{grid-column:1/-1}
+form.enq input,form.enq select,form.enq textarea{font:400 1rem var(--body);color:#fff;background:transparent;border:0;border-bottom:1px solid var(--rule-on);border-radius:0;padding:10px 0;width:100%;text-transform:none}
+form.enq select option{color:var(--deep)}
+form.enq input:focus,form.enq select:focus,form.enq textarea:focus{outline:none;border-bottom-color:var(--gold)}
+form.enq textarea{min-height:96px;resize:vertical}
+form.enq textarea::placeholder{color:rgba(232,238,237,.45)}
+form.enq .btn{grid-column:1/-1;justify-self:start;margin-top:22px;background:var(--gold);border-color:var(--gold);color:var(--deep);cursor:pointer}
+form.enq .btn:hover{background:#fff;border-color:#fff}
+form.enq .msg{grid-column:1/-1;font-size:.9rem;color:#fff;margin-top:8px}
+@media (max-width:980px){.contact-grid{grid-template-columns:1fr}.contact-grid .lab{display:none}}
+@media (max-width:560px){form.enq{grid-template-columns:1fr}}
+
+/* Footer */
+footer{background:var(--deep);color:var(--on);overflow:hidden}
+footer .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-block:40px 28px;border-bottom:1px solid var(--rule-on)}
+footer .cols>*{min-width:0}
+footer .cols a{display:block;text-decoration:none;font-size:.9rem;padding:3px 0}
+footer .cols a:hover{color:var(--gold)}
+footer .cols p{font-size:.9rem}
+footer .idx{margin-bottom:10px}
+.wordmark{font-family:var(--display);font-weight:900;font-size:clamp(2.4rem,12.6vw,11rem);line-height:.8;letter-spacing:-.04em;color:var(--slate);padding-top:28px;white-space:nowrap;text-transform:uppercase}
+.wordmark span{color:var(--gold)}
+footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:18px 24px;font-family:var(--mono);font-size:.72rem;text-transform:uppercase}
+@media (max-width:760px){footer .cols{grid-template-columns:1fr 1fr}}
+
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home">FOURTHWALL<span>TRADING</span></a>
+    <nav class="menu" aria-label="Main">
+      <a href="#overview">Overview</a>
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#shipping">Shipping</a>
+      <a href="#news">News</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="login" id="loginBtn" href="#contact" title="Distributor portal coming soon"><span class="lg">Distributor&nbsp;</span>Login <span class="soon">(soon)</span></a>
+  </div>
+</header>
+
+<main id="home">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-head">
+      <span class="idx">Stoke-on-Trent, United Kingdom · Trade supply only</span>
+      <h1>First Class <em>Products</em></h1>
+      <p class="lead">Fourthwall Trading LTD manufactures through partnerships and supplies Personal Care Products, Personal Protection and Hygiene Products under our Deyvon Brand through our own network of Distributors across the United Kingdom and Africa.</p>
+      <div class="ctas">
+        <a class="btn solid" href="#products">View our products <span class="ar" aria-hidden="true">→</span></a>
+        <a class="btn line" href="#contact">Become a distributor <span class="ar" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="arc" id="arc" aria-label="Deyvon products and the places they are used">
+    <div class="arc-track" id="arcTrack">
+      <figure class="card"><img src="img/hero-handwash.jpg" alt="Deyvon Antibacterial Hand Wash" style="object-position:62% center" draggable="false"><figcaption><span>Personal hygiene care</span><b>Deyvon Antibacterial Hand Wash</b></figcaption></figure>
+      <figure class="card"><img src="img/body-cream.jpg" alt="Deyvon Body Butters Range" style="object-position:center" draggable="false"><figcaption><span>Personal body care</span><b>Deyvon Body Butters Range</b></figcaption></figure>
+      <figure class="card"><img src="img/hand-gel.jpg" alt="Deyvon Antibacterial Hand Gel" style="object-position:60% center" draggable="false"><figcaption><span>Personal hygiene &amp; protection</span><b>Deyvon Antibacterial Hand Gel</b></figcaption></figure>
+      <figure class="card"><img src="img/surface-spray.jpg" alt="Multi-Surface Spray" style="object-position:70% center" draggable="false"><figcaption><span>Home hygiene</span><b>Multi-Surface Spray</b></figcaption></figure>
+      <figure class="card"><img src="img/nurse.jpg" alt="Hospitals and Clinics" style="object-position:35% center" draggable="false"><figcaption><span>Health sector</span><b>Hospitals &amp; Clinics</b></figcaption></figure>
+      <figure class="card"><img src="img/school.jpg" alt="Schools, Colleges and Universities" style="object-position:22% center" draggable="false"><figcaption><span>Education</span><b>Schools, Colleges &amp; Universities</b></figcaption></figure>
+      <figure class="card"><img src="img/woman-cream.jpg" alt="Everyday Skin Care" style="object-position:30% center" draggable="false"><figcaption><span>Personal body care</span><b>Everyday Skin Care</b></figcaption></figure>
+      <figure class="card"><img src="img/hair-care.jpg" alt="Hair Conditioners" style="object-position:62% center" draggable="false"><figcaption><span>Personal body care</span><b>Hair Conditioners</b></figcaption></figure>
+      <figure class="card"><img src="img/dishes.jpg" alt="Deyvon Dishwashing Liquid" style="object-position:38% center" draggable="false"><figcaption><span>Home &amp; industrial kitchen space</span><b>Deyvon Dishwashing Liquid</b></figcaption></figure>
+      <figure class="card"><img src="img/industrial.jpg" alt="Industrial and Office Hygiene" style="object-position:66% center" draggable="false"><figcaption><span>Commercial spaces</span><b>Industrial &amp; Office Hygiene</b></figcaption></figure>
+      <figure class="card"><img src="img/office-hygiene.jpg" alt="Antibacterial Sprays and Gels" style="object-position:62% center" draggable="false"><figcaption><span>Commercial spaces</span><b>Antibacterial Sprays &amp; Gels</b></figcaption></figure>
+      <figure class="card"><img src="img/manufacturing.jpg" alt="Quality Manufacturing and Packaging" style="object-position:68% center" draggable="false"><figcaption><span>Manufacturing</span><b>Quality Manufacturing &amp; Packaging</b></figcaption></figure>
+      <figure class="card"><img src="img/warehouse.jpg" alt="UK Stock and Packing" style="object-position:25% center" draggable="false"><figcaption><span>Distribution</span><b>UK Stock &amp; Packing</b></figcaption></figure>
+      <figure class="card"><img src="img/bridge-port.jpg" alt="UK to Africa" style="object-position:55% center" draggable="false"><figcaption><span>Export</span><b>UK to Africa</b></figcaption></figure>
+      <figure class="card" aria-hidden="true"><img src="img/hero-handwash.jpg" alt="" style="object-position:62% center" draggable="false"><figcaption><span>Personal hygiene care</span><b>Deyvon Antibacterial Hand Wash</b></figcaption></figure>
+      <figure class="card" aria-hidden="true"><img src="img/body-cream.jpg" alt="" style="object-position:center" draggable="false"><figcaption><span>Personal body care</span><b>Deyvon Body Butters Range</b></figcaption></figure>
+      <figure class="card" aria-hidden="true"><img src="img/hand-gel.jpg" alt="" style="object-position:60% center" draggable="false"><figcaption><span>Personal hygiene &amp; protection</span><b>Deyvon Antibacterial Hand Gel</b></figcaption></figure>
+      <figure class="card" aria-hidden="true"><img src="img/surface-spray.jpg" alt="" style="object-position:70% center" draggable="false"><figcaption><span>Home hygiene</span><b>Multi-Surface Spray</b></figcaption></figure>
+      <figure class="card" aria-hidden="true"><img src="img/nurse.jpg" alt="" style="object-position:35% center" draggable="false"><figcaption><span>Health sector</span><b>Hospitals &amp; Clinics</b></figcaption></figure>
+      <figure class="card" aria-hidden="true"><img src="img/school.jpg" alt="" style="object-position:22% center" draggable="false"><figcaption><span>Education</span><b>Schools, Colleges &amp; Universities</b></figcaption></figure>
+      <figure class="card" aria-hidden="true"><img src="img/woman-cream.jpg" alt="" style="object-position:30% center" draggable="false"><figcaption><span>Personal body care</span><b>Everyday Skin Care</b></figcaption></figure>
+      <figure class="card" aria-hidden="true"><img src="img/hair-care.jpg" alt="" style="object-position:62% center" draggable="false"><figcaption><span>Personal body care</span><b>Hair Conditioners</b></figcaption></figure>
+      <figure class="card" aria-hidden="true"><img src="img/dishes.jpg" alt="" style="object-position:38% center" draggable="false"><figcaption><span>Home &amp; industrial kitchen space</span><b>Deyvon Dishwashing Liquid</b></figcaption></figure>
+      <figure class="card" aria-hidden="true"><img src="img/industrial.jpg" alt="" style="object-position:66% center" draggable="false"><figcaption><span>Commercial spaces</span><b>Industrial &amp; Office Hygiene</b></figcaption></figure>
+      <figure class="card" aria-hidden="true"><img src="img/office-hygiene.jpg" alt="" style="object-position:62% center" draggable="false"><figcaption><span>Commercial spaces</span><b>Antibacterial Sprays &amp; Gels</b></figcaption></figure>
+      <figure class="card" aria-hidden="true"><img src="img/manufacturing.jpg" alt="" style="object-position:68% center" draggable="false"><figcaption><span>Manufacturing</span><b>Quality Manufacturing &amp; Packaging</b></figcaption></figure>
+      <figure class="card" aria-hidden="true"><img src="img/warehouse.jpg" alt="" style="object-position:25% center" draggable="false"><figcaption><span>Distribution</span><b>UK Stock &amp; Packing</b></figcaption></figure>
+      <figure class="card" aria-hidden="true"><img src="img/bridge-port.jpg" alt="" style="object-position:55% center" draggable="false"><figcaption><span>Export</span><b>UK to Africa</b></figcaption></figure>
+    </div>
+  </div>
+  <div class="wrap">
+    <nav class="catindex" aria-label="Product categories">
+      <a href="#products"><b>Personal Care</b></a>
+      <a href="#products"><b>Protection</b></a>
+      <a href="#products"><b>Home Hygiene</b></a>
+      <a href="#products"><b>Health Sector</b></a>
+    </nav>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Deyvon Antibacterial Hand Soap</span><span>Deyvon Multi-Surface Spray</span><span>Deyvon Antiseptic Mouth Wash Range</span><span>Deyvon Body Butter Range</span><span>Deyvon Antibacterial Hand Gel</span><span>Deyvon Dishwashing Liquid</span>
+  <span>Deyvon Antibacterial Hand Soap</span><span>Deyvon Multi-Surface Spray</span><span>Deyvon Antiseptic Mouth Wash Range</span><span>Deyvon Body Butter Range</span><span>Deyvon Antibacterial Hand Gel</span><span>Deyvon Dishwashing Liquid</span>
+</div></div>
+
+<!-- OVERVIEW -->
+<section class="band dark" id="overview">
+  <div class="wrap">
+    <div class="shead"><span class="idx">(01) Overview</span><h2>Overview</h2></div>
+    <div class="ov">
+      <span class="idx lab">Who we are</span>
+      <div class="ov-copy">
+        <p>Fourthwall Trading LTD began as a childhood dream of our <strong>Founder and CEO</strong>. Over the years the business has grown into a <strong>family-run entity</strong>, and together we share one common ambition: to grow the business and to excel in our own individual progressions.</p>
+        <p>From the onset we have supplied <strong>personal hygiene and body care products</strong> under our own flagship <strong>Deyvon brand</strong>. We are a UK-based company with our head office in Stoke-on-Trent.</p>
+        <p>The Deyvon brand is establishing its market share in the UK and across Africa. Among other strengths, our success comes from close networking with key partners in the UK and Internationally.</p>
+        <p>We owe our success to the dedication and hard work of our staff, a combination that is apparent in the quality of our products and our operational standards.</p>
+        <p>As a business, we constantly motivate our staff to keep in sync with innovation in the <strong>personal body care, health and hygiene, and pharmaceutical sectors</strong>. We aim to surpass excellence in product quality, and we take equal pride in our customers' satisfaction.</p>
+      </div>
+      <aside>
+        <div class="motto">Business runs in <em>the family</em></div>
+        <div class="fact"><b>UK</b><span>Head office in Stoke-on-Trent, Staffordshire</span></div>
+        <div class="fact"><b>04</b><span>Product categories under one brand</span></div>
+        <div class="fact"><b>01</b><span>Brand: Deyvon</span></div>
+      </aside>
+    </div>
+
+    <div class="bridge">
+      <span class="idx lab">Our ethos</span>
+      <div>
+        <h3>Bridge the gap <span>between worlds</span></h3>
+        <p>We bring first world, first class products to Africa, supplied from the UK through trusted distributors.</p>
+      </div>
+      <div class="map">
+        <svg viewBox="0 0 600 300" aria-hidden="true">
+          <path class="route" d="M90 150 Q 300 20 510 150" fill="none" stroke="#F0B24A" stroke-width="3"/>
+          <g transform="translate(90 150)"><rect x="-40" y="-26" width="80" height="52" fill="#2C4446" stroke="#F0B24A" stroke-width="2"/><text y="8" text-anchor="middle" font-family="Outfit,Arial Black,sans-serif" font-weight="900" font-size="24" fill="#FFFFFF">UK</text></g>
+          <g transform="translate(510 150)"><rect x="-56" y="-26" width="112" height="52" fill="#F0B24A"/><text y="8" text-anchor="middle" font-family="Outfit,Arial Black,sans-serif" font-weight="900" font-size="22" fill="#1F3234">AFRICA</text></g>
+          <g class="parcel"><rect x="-14" y="-12" width="28" height="24" fill="#FFFFFF" stroke="#1F3234" stroke-width="2"/><path d="M-14 -3 H14 M0 -12 V12" stroke="#CF9741" stroke-width="2"/></g>
+          <text x="300" y="250" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" fill="#E8EEED">UK → APPOINTED DISTRIBUTORS → AFRICA</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="shead"><span class="idx">(02) About us</span><h2><span><span class="g">About</span> Us</span></h2></div>
+    <div class="panels">
+      <div class="panel">
+        <div class="lab"><span class="idx">A</span><h3>Promise</h3></div>
+        <div class="txt">We are fully committed to supplying first class, first world standards in every product we deliver. You name it, we supply it to your satisfaction.</div>
+      </div>
+      <div class="panel">
+        <div class="lab"><span class="idx">B</span><h3>We Supply</h3></div>
+        <div class="txt"><ul>
+          <li>Personal care and hygiene products</li>
+          <li>Body care products</li>
+          <li>Home and industrial hygiene</li>
+          <li>Health sector hygiene</li>
+          <li>Schools, colleges and academic institutions</li>
+        </ul></div>
+      </div>
+      <div class="panel">
+        <div class="lab"><span class="idx">C</span><h3>Values</h3></div>
+        <div class="txt"><ul>
+          <li>Family at the heart of the business</li>
+          <li>Top quality products and service</li>
+          <li>Strong partnerships with distributors</li>
+          <li>Continual innovation</li>
+          <li>Customer satisfaction</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <div class="words" aria-label="What we stand for">
+      <div class="word"><svg viewBox="0 0 60 60" aria-hidden="true"><path class="twinkle" d="M30 6 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z" fill="#F0B24A"/></svg><b>First Class</b></div>
+      <div class="word"><svg viewBox="0 0 60 60" aria-hidden="true"><circle class="bub" cx="22" cy="32" r="12" fill="#fff" stroke="#1F3234" stroke-width="2.5"/><circle class="bub b3" cx="40" cy="22" r="8" fill="#fff" stroke="#1F3234" stroke-width="2.5"/><circle class="bub b2" cx="40" cy="44" r="6" fill="#fff" stroke="#CF9741" stroke-width="2.5"/></svg><b>Personal Care</b></div>
+      <div class="word"><svg viewBox="0 0 60 60" aria-hidden="true"><g class="wob"><path d="M14 30 C14 16 46 16 46 30 C46 42 38 48 30 48 C22 48 14 42 14 30Z" fill="#CF9741"/><path d="M22 30 C26 24 34 24 38 30" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg><b>Body Care</b></div>
+      <div class="word"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 12 H34 L28 50 H14Z" fill="#1F3234"/><rect x="34" y="20" width="4" height="10" fill="#1F3234"/><g fill="#F0B24A"><circle class="mist-p" cx="44" cy="22" r="3"/><circle class="mist-p m2" cx="46" cy="28" r="2.5"/><circle class="mist-p m3" cx="44" cy="34" r="2"/></g></svg><b>Home Hygiene</b></div>
+      <div class="word"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 L50 14 V30 C50 42 41 50 30 54 C19 50 10 42 10 30 V14Z" fill="#1F3234"/><path d="M20 30 L27 37 L41 23" stroke="#F0B24A" stroke-width="4" fill="none" stroke-linecap="square"/><g class="flee" fill="#CF9741"><circle cx="54" cy="10" r="4"/></g></svg><b>Antibacterial</b></div>
+      <div class="word"><svg viewBox="0 0 60 60" aria-hidden="true"><g class="beat"><rect x="24" y="10" width="12" height="40" fill="#CF9741"/><rect x="10" y="24" width="40" height="12" fill="#CF9741"/></g></svg><b>Health Sector</b></div>
+    </div>
+
+    <div class="gallery">
+      <figure class="f1"><div class="im"><img src="img/woman-cream.jpg" alt="Woman applying body cream in a bright bathroom" loading="lazy"></div><figcaption><b>Body care</b><span class="idx">Fig. 01</span></figcaption></figure>
+      <figure class="f2"><div class="im"><img src="img/school.jpg" alt="School children washing hands at a row of sinks" loading="lazy" style="object-position:30% center"></div><figcaption><b>Schools and colleges</b><span class="idx">Fig. 02</span></figcaption></figure>
+      <figure class="f3"><div class="im"><img src="img/hair-care.jpg" alt="Man conditioning his hair in front of a mirror" loading="lazy" style="object-position:65% center"></div><figcaption><b>Hair care</b><span class="idx">Fig. 03</span></figcaption></figure>
+      <figure class="f4"><div class="im"><img src="img/dishes.jpg" alt="Washed plates, mugs, glasses and cutlery drying beside the sink" loading="lazy"></div><figcaption><b>Kitchen</b><span class="idx">Fig. 04</span></figcaption></figure>
+      <figure class="f5"><div class="im"><img src="img/industrial.jpg" alt="Cleaning an office desk with spray and a cloth" loading="lazy" style="object-position:center 60%"></div><figcaption><b>Offices</b><span class="idx">Fig. 05</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="band bone" id="products">
+  <div class="wrap">
+    <div class="shead"><span class="idx">(03) Products</span><h2><span>Our <span class="g">Products</span></span></h2></div>
+    <div class="prod-intro">
+      <p class="lead">Deyvon is the face of our products. We manufacture and supply to the markets through our own partner distributors. We also supply other specialised branded household and industrial goods.</p>
+      <div class="deyvon" aria-label="Deyvon brand">DEYVON<small>Logo to be supplied</small></div>
+    </div>
+
+    <div class="cats">
+      <article class="cat">
+        <div class="top"><svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="42" width="56" height="40" fill="#CF9741"/><rect x="18" y="30" width="64" height="14" fill="#1F3234"/><rect x="34" y="54" width="32" height="12" fill="#FFFFFF"/></svg></div>
+        <div class="photo"><img src="img/body-cream.jpg" alt="Jar of whipped cocoa body butter" loading="lazy"></div>
+        <h3>Personal Body Care</h3>
+        <p class="desc">Creams and conditioners that care for skin and hair.</p>
+        <ul><li>Deyvon Cocoa Body Butter Cream</li><li>Skin conditioners</li><li>Hair products</li></ul>
+      </article>
+      <article class="cat">
+        <div class="top"><svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14 L78 26 V48 C78 66 66 78 50 86 C34 78 22 66 22 48 V26Z" fill="#1F3234"/><path d="M36 50 L46 60 L66 40" stroke="#F0B24A" stroke-width="7" fill="none"/></svg></div>
+        <div class="photo"><img src="img/hand-gel.jpg" alt="Hand gel pumped into a palm at an office desk" loading="lazy"></div>
+        <h3>Personal Protection &amp; Care</h3>
+        <p class="desc">Antibacterial protection for hands and mouth.</p>
+        <ul><li>Deyvon Antibacterial Hand Soap</li><li>Antibacterial hand gels and washes</li><li>Deyvon Fresh Mint Antiseptic Mouth Wash</li></ul>
+      </article>
+      <article class="cat">
+        <div class="top"><svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><path d="M26 16 H56 L60 28 H46 V36 H54 L62 86 H22 L30 36 H38 V28 H26Z" fill="#1F3234"/><rect x="30" y="52" width="26" height="18" fill="#F0B24A"/><g fill="#CF9741"><circle class="mist-p" cx="68" cy="22" r="4"/><circle class="mist-p m2" cx="72" cy="30" r="3"/></g></svg></div>
+        <div class="photo"><img src="img/surface-spray.jpg" alt="Multi-surface spray misting a kitchen worktop" loading="lazy"></div>
+        <h3>Home Hygiene &amp; Kitchen</h3>
+        <p class="desc">Cleaning products for kitchens and surfaces at home.</p>
+        <ul><li>Deyvon Antibacterial Multi-Surface Spray</li><li>Dishwashing liquid</li></ul>
+      </article>
+      <article class="cat">
+        <div class="top"><svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="32" width="64" height="50" fill="#1F3234"/><path d="M38 32 V22 H62 V32" fill="none" stroke="#1F3234" stroke-width="6"/><g class="beat"><rect x="44" y="40" width="12" height="34" fill="#F0B24A"/><rect x="33" y="51" width="34" height="12" fill="#F0B24A"/></g></svg></div>
+        <div class="photo"><img src="img/nurse.jpg" alt="Nurse using a hand sanitiser dispenser in a hospital corridor" loading="lazy" style="object-position:35% center"></div>
+        <h3>Health &amp; Hygiene for Institutions</h3>
+        <p class="desc">Supplies for hospitals, industry and educational institutions.</p>
+        <ul><li>Hospitals and clinics</li><li>Industrial sites</li><li>Schools, colleges and universities</li></ul>
+      </article>
+    </div>
+    <p class="more">For more information on any of our products, <a class="ul" href="#contact">contact our sales team</a>.</p>
+  </div>
+</section>
+
+<!-- HOW WE WORK -->
+<section class="band dark" id="model">
+  <div class="wrap">
+    <div class="shead"><span class="idx">(04) How we work</span><h2>How We Work</h2></div>
+    <div class="flow">
+      <div class="s"><div class="n">01</div><h3>Fourthwall</h3><p>We manufacture Deyvon products through partnerships and supply them from the UK.</p></div>
+      <div class="s"><div class="n">02</div><h3>Appointed Distributors</h3><p>Selected distributors in each country and territory receive our products.</p></div>
+      <div class="s"><div class="n">03</div><h3>Retail &amp; Outlets</h3><p>Distributors supply retail shops and outlets in their region.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SHIPPING -->
+<section class="band" id="shipping">
+  <div class="wrap">
+    <div class="shead"><span class="idx">(05) Shipping</span><h2><span>Shipping <span class="g">Policy</span></span></h2></div>
+    <div class="ship">
+      <span class="idx lab">Export terms</span>
+      <div>
+        <p class="lead">We treat our customers as business partners, so we make getting products to your chosen port as quick and hassle-free as possible.</p>
+        <div class="ship-photo"><img src="img/warehouse.jpg" alt="Boxed stock on pallets in a warehouse" loading="lazy" style="object-position:left 60%"></div>
+        <div class="terms">
+          <div class="term main">
+            <div class="code">DDP<small>Delivered Duty Paid</small></div>
+            <div><h3>Our standard export term</h3><p>Fourthwall Trading LTD covers shipping and delivery costs, including duty, to a named port or place in the importing country.</p>
+              <svg viewBox="0 0 260 50" width="220" height="42" style="max-width:100%;margin-top:12px;display:block" aria-hidden="true"><line x1="0" y1="46" x2="260" y2="46" stroke="#1F3234" stroke-width="1" stroke-dasharray="4 6"/><g class="truck"><rect x="10" y="10" width="70" height="30" fill="#F0B24A"/><text x="45" y="30" text-anchor="middle" font-family="Outfit,Arial Black,sans-serif" font-weight="900" font-size="11" fill="#1F3234">DEYVON</text><path d="M80 18 H98 L108 30 V40 H80Z" fill="#1F3234"/><circle cx="28" cy="42" r="5" fill="#1F3234"/><circle cx="94" cy="42" r="5" fill="#1F3234"/></g></svg>
+            </div>
+            <span class="flag">Standard</span>
+          </div>
+          <div class="term">
+            <div class="code">DDU<small>Delivery Duty Unpaid</small></div>
+            <div><h3>Alternative</h3><p>We cover delivery costs to a port or place in the importing country. Duty is paid by the buyer.</p></div>
+            <span></span>
+          </div>
+          <div class="term">
+            <div class="code">EXW<small>Ex-Works</small></div>
+            <div><h3>Alternative</h3><p>We make your products available, suitably packed, at our premises, unless you have arranged a known means of transport.</p></div>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="news" id="news">
+  <div class="wrap">
+    <span class="idx">(06) News and product development</span>
+    <div>
+      <h3>Coming soon: bathroom and toilet care</h3>
+      <p>We are expanding the Deyvon range to include bathroom and toilet care products.</p>
+    </div>
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <rect x="34" y="34" width="36" height="62" fill="#1F3234"/>
+      <rect x="42" y="22" width="20" height="14" fill="#1F3234"/>
+      <rect x="40" y="54" width="24" height="16" fill="#FFFFFF"/>
+      <g fill="none" stroke="#1F3234" stroke-width="2.5"><circle class="bub" cx="88" cy="44" r="9"/><circle class="bub b3" cx="96" cy="72" r="6"/><circle class="bub b2" cx="82" cy="92" r="4"/></g>
+    </svg>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="band dark" id="contact">
+  <div class="wrap">
+    <div class="shead"><span class="idx">(07) Contact</span><h2>Contact Us</h2></div>
+    <div class="contact-grid">
+      <span class="idx lab">Head office</span>
+      <div class="details">
+        <div class="row"><span class="k">Office</span><span class="v">Fourthwall Trading LTD<br>Office 4, North Staffs Business Park<br>18 Innovation Way, Stoke-on-Trent<br>Staffordshire, England, ST6 4BF</span></div>
+        <div class="row"><span class="k">Phone</span><span class="v">+44 (0) 1782 ··· ···<span class="tbc">Number to confirm</span></span></div>
+        <div class="row"><span class="k">Email</span><span class="v"><span id="email">info@fourthwalltradingltd.co.uk</span><br><button class="copy" type="button" id="copyEmail">Copy</button></span></div>
+        <div class="row"><span class="k">Web</span><span class="v">www.fourthwalltrading.co.uk</span></div>
+      </div>
+
+      <form class="enq" id="enq" novalidate>
+        <h3>Apply to become a distributor</h3>
+        <p class="form-intro">Fourthwall supplies trade customers only. Tell us about your business and our sales team will be in touch. Approved distributors receive a login to the distributor portal.</p>
+        <label for="f-name">Contact name<input id="f-name" name="name" required autocomplete="name"></label>
+        <label for="f-company">Company name<input id="f-company" name="company" autocomplete="organization"></label>
+        <label for="f-email">Email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+        <label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+        <label for="f-country">Country or territory you cover<input id="f-country" name="country" autocomplete="country-name"></label>
+        <label for="f-interest">Type of business
+          <select id="f-interest" name="interest">
+            <option>Wholesaler or distributor</option>
+            <option>Retail chain</option>
+            <option>Hospital or health provider</option>
+            <option>School, college or university</option>
+            <option>Industrial or commercial buyer</option>
+          </select>
+        </label>
+        <label class="full" for="f-msg">About your business<textarea id="f-msg" name="message" placeholder="Outlets you supply, product categories of interest, expected order volumes"></textarea></label>
+        <button class="btn" type="submit">Send application <span class="ar" aria-hidden="true">→</span></button>
+        <p class="msg" id="enq-msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="idx">Company</div><p>Fourthwall Trading LTD<br>Stoke-on-Trent, United Kingdom</p></div>
+      <div><div class="idx">Brand</div><a href="#products">Deyvon products</a><a href="#news">New range</a></div>
+      <div><div class="idx">Trade</div><a href="#shipping">Shipping terms</a><a href="#contact">Become a distributor</a></div>
+      <div><div class="idx">Site</div><a href="#overview">Overview</a><a href="#about">About us</a><a href="#contact">Contact</a></div>
+    </div>
+    <div class="wordmark" aria-hidden="true">Fourth<span>wall</span></div>
+    <div class="legal"><span>© 2026 Fourthwall Trading LTD</span><span>Deyvon · Personal Care · Protection · Home Hygiene · Health Sector</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var arc=document.getElementById('arc'),track=document.getElementById('arcTrack'),cards=[].slice.call(track.children);
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var x=0,half=0,speed=reduce?0:38,hover=false,drag=false,lastX=0,vel=0,last=performance.now();
+  function measure(){half=track.scrollWidth/2}
+  function shape(){
+    var vw=arc.clientWidth,mid=vw/2;
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i],cx=c.offsetLeft+c.offsetWidth/2+x,d=(cx-mid)/(vw/2);
+      if(d<-1.6||d>1.6){continue}
+      var k=Math.max(-1.25,Math.min(1.25,d));
+      c.style.transform='translateZ('+(Math.abs(k)*110)+'px) rotateY('+(-k*24)+'deg) translateY('+(-Math.abs(k)*6)+'px)';
+    }
+  }
+  function frame(t){
+    var dt=Math.min(.05,(t-last)/1000);last=t;
+    if(!drag){x-=(hover?speed*.25:speed)*dt;x+=vel;vel*=.92}
+    if(half){while(x<=-half)x+=half;while(x>0)x-=half}
+    track.style.transform='translateX('+x+'px)';shape();requestAnimationFrame(frame);
+  }
+  arc.addEventListener('mouseenter',function(){hover=true});
+  arc.addEventListener('mouseleave',function(){hover=false});
+  arc.addEventListener('pointerdown',function(e){drag=true;lastX=e.clientX;vel=0;arc.classList.add('drag');arc.setPointerCapture(e.pointerId)});
+  arc.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-lastX;lastX=e.clientX;x+=dx;vel=dx*.35});
+  function up(){drag=false;arc.classList.remove('drag')}
+  arc.addEventListener('pointerup',up);arc.addEventListener('pointercancel',up);
+  window.addEventListener('resize',measure);
+  [].forEach.call(track.querySelectorAll('img'),function(im){if(!im.complete)im.addEventListener('load',measure)});
+  measure();requestAnimationFrame(frame);
+})();
+document.getElementById('copyEmail').addEventListener('click',function(e){
+  var b=e.currentTarget,el=document.getElementById('email'),t=el.textContent;
+  function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';}
+  try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';},sel);}catch(_){sel();}
+  setTimeout(function(){b.textContent='Copy';},2000);
+});
+document.getElementById('enq').addEventListener('submit',function(e){
+  e.preventDefault();
+  var m=document.getElementById('enq-msg'),n=document.getElementById('f-name'),em=document.getElementById('f-email');
+  if(!n.value.trim()||!em.value.trim()||!em.checkValidity()){m.textContent='Please add your name and a valid email address.';return;}
+  m.textContent='Preview only: applications will be delivered once the live site is connected to the sales inbox.';
+});
+</script>
+
+</body>
+</html>
